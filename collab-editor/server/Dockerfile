@@ -9,7 +9,7 @@ RUN npm ci --only=production
 
 COPY src/ ./src/
 
-EXPOSE 1234
+EXPOSE 8080
 
 ENTRYPOINT ["dumb-init", "--"]
 CMD ["node", "src/index.js"]

@@ -101,44 +101,56 @@ collab-editor/
 | Service | URL |
 |---------|-----|
 | App (GitHub Pages) | https://kalpitphogat.github.io/Real-Time-Collaborative-Code-Editor/ |
-| WebSocket Server (Render) | https://codesync-server.onrender.com |
+| WebSocket Server (Fly.io) | wss://codesync-ws-server.fly.dev |
 
-> The Render free tier sleeps after 15 min of inactivity. The first connection may take ~20 seconds to wake up.
+> Fly.io keeps the server running permanently — no cold starts, instant connections.
 
 ## Deployment
 
-This project uses two free hosting services:
-
-| Layer | Host | Branch/Trigger |
-|-------|------|---------------|
+| Layer | Host | Notes |
+|-------|------|-------|
 | Client (React) | GitHub Pages | Auto-deploys from `main` via GitHub Actions |
-| Server (Node.js WS) | Render (free) | Auto-deploys from `main` via `render.yaml` |
+| Server (Node.js WS) | Fly.io (free) | Always-on, no cold start, auto-deploys from `main` |
 
 ### One-time Setup
 
-**1. Deploy server to Render**
+**1. Create a Fly.io account and app**
 
-1. Go to [render.com](https://render.com) → New → Web Service
-2. Connect this GitHub repo
-3. Render auto-detects `render.yaml` and configures the service
-4. After deploy, copy the service URL (e.g. `https://codesync-server.onrender.com`)
+```bash
+# Install flyctl
+curl -L https://fly.io/install.sh | sh   # macOS/Linux
+# or on Windows: iwr https://fly.io/install.ps1 -useb | iex
+
+# Login
+fly auth login
+
+# Launch the server app (run once from the server directory)
+cd collab-editor/server
+fly launch --name codesync-ws-server --region sin --no-deploy
+```
+
+Copy the API token for CI:
+```bash
+fly tokens create deploy -x 999999h
+```
 
 **2. Add GitHub repository secrets**
 
-Go to your repo → Settings → Secrets and variables → Actions → New secret:
+Go to repo → **Settings → Secrets and variables → Actions → New repository secret**:
 
 | Secret name | Value |
 |-------------|-------|
-| `VITE_WS_URL` | `wss://codesync-server.onrender.com` |
-| `VITE_HTTP_URL` | `https://codesync-server.onrender.com` |
+| `FLY_API_TOKEN` | _(token from step 1)_ |
+| `VITE_WS_URL` | `wss://codesync-ws-server.fly.dev` |
+| `VITE_HTTP_URL` | `https://codesync-ws-server.fly.dev` |
 
 **3. Enable GitHub Pages**
 
-Go to repo → Settings → Pages → Source: **Deploy from a branch** → Branch: `gh-pages` → `/root`
+Go to repo → **Settings → Pages → Source: Deploy from a branch → Branch: `gh-pages` → Save**
 
 **4. Push to main**
 
-GitHub Actions builds the client and deploys it to `gh-pages` automatically on every push.
+GitHub Actions automatically deploys both the server (Fly.io) and client (GitHub Pages) on every push to `main`.
 
 ---
 
