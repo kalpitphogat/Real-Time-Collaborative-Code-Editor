@@ -9,24 +9,8 @@ permissions:
   contents: write
 
 jobs:
-  # ── Deploy server to Fly.io ──────────────────────────────────────────────────
-  deploy-server:
-    name: Deploy server → Fly.io
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup flyctl
-        uses: superfly/flyctl-actions/setup-flyctl@master
-
-      - name: Deploy to Fly.io
-        run: flyctl deploy --remote-only
-        working-directory: collab-editor/server
-        env:
-          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
-
   # ── Deploy client to GitHub Pages ───────────────────────────────────────────
+  # Server auto-deploys to Render via render.yaml on every push to main
   deploy-client:
     name: Deploy client → GitHub Pages
     runs-on: ubuntu-latest

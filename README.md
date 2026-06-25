@@ -101,38 +101,24 @@ collab-editor/
 | Service | URL |
 |---------|-----|
 | App (GitHub Pages) | https://kalpitphogat.github.io/Real-Time-Collaborative-Code-Editor/ |
-| WebSocket Server (Fly.io) | wss://codesync-ws-server.fly.dev |
+| WebSocket Server (Render) | wss://codesync-server.onrender.com |
 
-> Fly.io keeps the server running permanently — no cold starts, instant connections.
+> Render free tier may have a cold start (~30 s) after inactivity. First connection will wake the server.
 
 ## Deployment
 
 | Layer | Host | Notes |
 |-------|------|-------|
 | Client (React) | GitHub Pages | Auto-deploys from `main` via GitHub Actions |
-| Server (Node.js WS) | Fly.io (free) | Always-on, no cold start, auto-deploys from `main` |
+| Server (Node.js WS) | Render (free) | Auto-deploys from `main` via `render.yaml` — no CI token needed |
 
 ### One-time Setup
 
-**1. Create a Fly.io account and app**
+**1. Create a Render account and new Web Service**
 
-```bash
-# Install flyctl
-curl -L https://fly.io/install.sh | sh   # macOS/Linux
-# or on Windows: iwr https://fly.io/install.ps1 -useb | iex
-
-# Login
-fly auth login
-
-# Launch the server app (run once from the server directory)
-cd collab-editor/server
-fly launch --name codesync-ws-server --region sin --no-deploy
-```
-
-Copy the API token for CI:
-```bash
-fly tokens create deploy -x 999999h
-```
+- Go to [render.com](https://render.com) → **New → Web Service**
+- Connect your GitHub repo (`kalpitphogat/Real-Time-Collaborative-Code-Editor`)
+- Render will detect `render.yaml` automatically and configure the service
 
 **2. Add GitHub repository secrets**
 
@@ -140,9 +126,8 @@ Go to repo → **Settings → Secrets and variables → Actions → New reposito
 
 | Secret name | Value |
 |-------------|-------|
-| `FLY_API_TOKEN` | _(token from step 1)_ |
-| `VITE_WS_URL` | `wss://codesync-ws-server.fly.dev` |
-| `VITE_HTTP_URL` | `https://codesync-ws-server.fly.dev` |
+| `VITE_WS_URL` | `wss://<your-render-service>.onrender.com` |
+| `VITE_HTTP_URL` | `https://<your-render-service>.onrender.com` |
 
 **3. Enable GitHub Pages**
 
@@ -150,7 +135,7 @@ Go to repo → **Settings → Pages → Source: Deploy from a branch → Branch:
 
 **4. Push to main**
 
-GitHub Actions automatically deploys both the server (Fly.io) and client (GitHub Pages) on every push to `main`.
+GitHub Actions automatically deploys the client to GitHub Pages. Render picks up the server changes from `render.yaml` on the same push.
 
 ---
 
