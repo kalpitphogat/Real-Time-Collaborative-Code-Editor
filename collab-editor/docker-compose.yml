@@ -1,0 +1,55 @@
+version: '3.9'
+
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  server:
+    build: ./server
+    ports:
+      - "1234:1234"
+    environment:
+      PORT: 1234
+      REDIS_URL: redis://redis:6379
+      SERVER_ID: server-1
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  server-2:
+    build: ./server
+    ports:
+      - "1235:1234"
+    environment:
+      PORT: 1234
+      REDIS_URL: redis://redis:6379
+      SERVER_ID: server-2
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  client:
+    build:
+      context: ./client
+      args:
+        VITE_WS_URL: ws://localhost:1234
+        VITE_HTTP_URL: http://localhost:1234
+    ports:
+      - "3000:80"
+    depends_on:
+      - server
+
+volumes:
+  redis_data:

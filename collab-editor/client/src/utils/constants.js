@@ -1,0 +1,58 @@
+export const LANGUAGES = [
+  { id: 'javascript',  label: 'JavaScript',   ext: 'js'         },
+  { id: 'typescript',  label: 'TypeScript',   ext: 'ts'         },
+  { id: 'python',      label: 'Python',       ext: 'py'         },
+  { id: 'java',        label: 'Java',         ext: 'java'       },
+  { id: 'cpp',         label: 'C++',          ext: 'cpp'        },
+  { id: 'c',           label: 'C',            ext: 'c'          },
+  { id: 'csharp',      label: 'C#',           ext: 'cs'         },
+  { id: 'go',          label: 'Go',           ext: 'go'         },
+  { id: 'rust',        label: 'Rust',         ext: 'rs'         },
+  { id: 'ruby',        label: 'Ruby',         ext: 'rb'         },
+  { id: 'php',         label: 'PHP',          ext: 'php'        },
+  { id: 'swift',       label: 'Swift',        ext: 'swift'      },
+  { id: 'kotlin',      label: 'Kotlin',       ext: 'kt'         },
+  { id: 'scala',       label: 'Scala',        ext: 'scala'      },
+  { id: 'dart',        label: 'Dart',         ext: 'dart'       },
+  { id: 'r',           label: 'R',            ext: 'r'          },
+  { id: 'lua',         label: 'Lua',          ext: 'lua'        },
+  { id: 'perl',        label: 'Perl',         ext: 'pl'         },
+  { id: 'sql',         label: 'SQL',          ext: 'sql'        },
+  { id: 'html',        label: 'HTML',         ext: 'html'       },
+  { id: 'css',         label: 'CSS',          ext: 'css'        },
+  { id: 'scss',        label: 'SCSS',         ext: 'scss'       },
+  { id: 'less',        label: 'LESS',         ext: 'less'       },
+  { id: 'json',        label: 'JSON',         ext: 'json'       },
+  { id: 'yaml',        label: 'YAML',         ext: 'yaml'       },
+  { id: 'xml',         label: 'XML',          ext: 'xml'        },
+  { id: 'markdown',    label: 'Markdown',     ext: 'md'         },
+  { id: 'shell',       label: 'Shell/Bash',   ext: 'sh'         },
+  { id: 'powershell',  label: 'PowerShell',   ext: 'ps1'        },
+  { id: 'dockerfile',  label: 'Dockerfile',   ext: 'Dockerfile' },
+  { id: 'graphql',     label: 'GraphQL',      ext: 'graphql'    },
+  { id: 'proto',       label: 'Protobuf',     ext: 'proto'      },
+  { id: 'hcl',         label: 'Terraform/HCL', ext: 'tf'       },
+  { id: 'fsharp',      label: 'F#',           ext: 'fs'         },
+  { id: 'julia',       label: 'Julia',        ext: 'jl'         },
+  { id: 'clojure',     label: 'Clojure',      ext: 'clj'        },
+  { id: 'elixir',      label: 'Elixir',       ext: 'ex'         },
+  { id: 'pgsql',       label: 'PostgreSQL',   ext: 'sql'        },
+  { id: 'vb',          label: 'Visual Basic', ext: 'vb'         },
+  { id: 'objective-c', label: 'Objective-C',  ext: 'm'          },
+];
+
+export const THEMES = [
+  { id: 'vs-dark',        label: 'VS Code Dark',      isDark: true  },
+  { id: 'vs',             label: 'VS Code Light',     isDark: false },
+  { id: 'hc-black',       label: 'High Contrast',     isDark: true  },
+  { id: 'monokai',        label: 'Monokai',           isDark: true  },
+  { id: 'dracula',        label: 'Dracula',           isDark: true  },
+  { id: 'nord',           label: 'Nord',              isDark: true  },
+  { id: 'github-light',   label: 'GitHub Light',      isDark: false },
+  { id: 'solarized-dark', label: 'Solarized Dark',    isDark: true  },
+];
+
+// Extension → Monaco language id
+export const EXT_TO_LANG = Object.fromEntries(
+  LANGUAGES.map(l => [l.ext, l.id])
+);
